@@ -180,7 +180,6 @@
         <p>© 2026 WeatherEase. All Rights Reserved.</p>
 
     </footer>
-    <h3>Thank you for visiting</h3>
 
 </body>
 </html>
