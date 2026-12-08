@@ -1,4 +1,4 @@
-# Weather-report-
+# Weather-report
 
 <html>
 <head>
