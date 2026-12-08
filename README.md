@@ -2,83 +2,173 @@
 
 <html>
 <head>
-    <title>Weather Report</title>
+<title>Weather Dashboard</title>
 
-    <style>
-        body {
-            font-family: Arial;
-            text-align: center;
-            background: linear-gradient(135deg, #2193b0, #6dd5ed);
-            padding: 30px;
-            color: white;
-        }
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
 
-        .container {
-            background: rgba(255,255,255,0.2);
-            padding: 30px;
-            border-radius: 20px;
-            max-width: 400px;
-            margin: auto;
-        }
+body {
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg,#101c3a,#174b78);
+    color: white;
+    min-height: 100vh;
+    padding: 25px;
+}
 
-        h1 {
-            font-size: 30px;
-        }
+.container {
+    max-width: 950px;
+    margin: auto;
+}
 
-        input {
-            padding: 12px;
-            width: 65%;
-            border: none;
-            border-radius: 8px;
-        }
+header {
+    text-align: center;
+    margin-bottom: 30px;
+}
 
-        button {
-            padding: 12px;
-            background: #ff9800;
-            color: white;
-            border: none;
-            border-radius: 8px;
-            cursor: pointer;
-        }
+header h1 {
+    color: #00e5ff;
+    font-size: 35px;
+}
 
-        .weather {
-            margin-top: 25px;
-        }
+.search {
+    text-align: center;
+    margin-bottom: 30px;
+}
 
-        #icon {
-            font-size: 65px;
-        }
+input {
+    padding: 14px;
+    width: 65%;
+    max-width: 350px;
+    border: none;
+    border-radius: 10px;
+}
 
-        #temp {
-            font-size: 45px;
-        }
-    </style>
+button {
+    padding: 14px 22px;
+    border: none;
+    background: #00c9e8;
+    color: #102039;
+    border-radius: 10px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.main-card {
+    background: rgba(255,255,255,0.12);
+    border-radius: 20px;
+    padding: 30px;
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+.weather-icon {
+    font-size: 75px;
+    margin: 15px;
+}
+
+.temperature {
+    font-size: 60px;
+    color: #00e5ff;
+}
+
+.details {
+    display: grid;
+    grid-template-columns: repeat(auto-fit,minmax(140px,1fr));
+    gap: 15px;
+}
+
+.card {
+    background: rgba(255,255,255,0.12);
+    padding: 22px;
+    text-align: center;
+    border-radius: 15px;
+}
+
+.card h3 {
+    margin-bottom: 12px;
+    color: #00e5ff;
+}
+
+.card p {
+    font-size: 20px;
+}
+
+h2 {
+    margin-bottom: 20px;
+}
+
+footer {
+    text-align: center;
+    margin-top: 35px;
+    color: #b9d8ec;
+}
+
+</style>
 </head>
 
 <body>
 
 <div class="container">
 
-    <h1>🌤️ Weather Report</h1>
+<header>
+<h1>🌤 Weather Dashboard</h1>
+<p>Check your city's weather report</p>
+</header>
 
-    <input type="text" id="city"
-           placeholder="Enter city name">
+<div class="search">
+<input type="text" id="city"
+placeholder="Enter city name">
 
-    <button onclick="getWeather()">Search</button>
+<button onclick="getWeather()">Search</button>
+</div>
 
-    <div class="weather">
-        <h2 id="cityName">City Name</h2>
+<div class="main-card">
 
-        <div id="icon">🌤️</div>
+<h2 id="cityName">Visakhapatnam</h2>
 
-        <h2 id="temp">-- °C</h2>
+<div class="weather-icon" id="icon">☀️</div>
 
-        <h3 id="description">Weather Condition</h3>
+<div class="temperature" id="temp">--°C</div>
 
-        <p id="humidity">Humidity: --</p>
+<h3 id="condition">Sunny</h3>
 
-        <p id="wind">Wind Speed: --</p>
-    </div>
+<p id="date">Live Weather Report</p>
+
+</div>
+
+<h2>Weather Details</h2>
+
+<div class="details">
+
+<div class="card">
+<h3>💧 Humidity</h3>
+<p id="humidity">--%</p>
+</div>
+
+<div class="card">
+<h3>💨 Wind Speed</h3>
+<p id="wind">-- m/s</p>
+</div>
+
+<div class="card">
+<h3>🌡 Feels Like</h3>
+<p id="feels">--°C</p>
+</div>
+
+<div class="card">
+<h3>🌫 Pressure</h3>
+<p id="pressure">-- hPa</p>
+</div>
+
+</div>
+
+<footer>
+<p>© 2026 Weather Dashboard | Created using HTML, CSS & JS</p>
+</footer>
 
 </div>
 
@@ -86,61 +176,66 @@
 
 async function getWeather() {
 
-    let city = document.getElementById("city").value;
+let city = document.getElementById("city").value.trim();
 
-    if (city === "") {
-        alert("Please enter city name");
-        return;
-    }
+if (!city) {
+alert("Enter city name");
+return;
+}
 
-    // Replace with your free OpenWeatherMap API key
-    const apiKey = "YOUR_API_KEY";
+let apiKey = "YOUR_API_KEY";
 
-    const url =
-    `https://api.openweathermap.org/data/2.5/weather?q=${city}&appid=${apiKey}&units=metric`;
+let url = `https://api.openweathermap.org/data/2.5/weather?q=${city}&appid=${apiKey}&units=metric`;
 
-    try {
-        let response = await fetch(url);
-        let data = await response.json();
+try {
 
-        if (data.cod !== 200) {
-            alert("City not found!");
-            return;
-        }
+let response = await fetch(url);
+let data = await response.json();
 
-        document.getElementById("cityName").innerText =
-            data.name;
+if (data.cod !== 200) {
+alert("City not found!");
+return;
+}
 
-        document.getElementById("temp").innerText =
-            data.main.temp + " °C";
+document.getElementById("cityName").innerText =
+data.name + ", " + data.sys.country;
 
-        document.getElementById("description").innerText =
-            data.weather[0].description;
+document.getElementById("temp").innerText =
+Math.round(data.main.temp) + "°C";
 
-        document.getElementById("humidity").innerText =
-            "Humidity: " + data.main.humidity + "%";
+document.getElementById("condition").innerText =
+data.weather[0].description;
 
-        document.getElementById("wind").innerText =
-            "Wind Speed: " + data.wind.speed + " m/s";
+document.getElementById("humidity").innerText =
+data.main.humidity + "%";
 
-        let condition = data.weather[0].main;
+document.getElementById("wind").innerText =
+data.wind.speed + " m/s";
 
-        let icons = {
-            Clear: "☀️",
-            Clouds: "☁️",
-            Rain: "🌧️",
-            Drizzle: "🌦️",
-            Thunderstorm: "⛈️",
-            Snow: "❄️",
-            Mist: "🌫️"
-        };
+document.getElementById("feels").innerText =
+Math.round(data.main.feels_like) + "°C";
 
-        document.getElementById("icon").innerText =
-            icons[condition] || "🌤️";
+document.getElementById("pressure").innerText =
+data.main.pressure + " hPa";
 
-    } catch (error) {
-        alert("Unable to get weather data!");
-    }
+let icons = {
+Clear: "☀️",
+Clouds: "☁️",
+Rain: "🌧️",
+Drizzle: "🌦️",
+Thunderstorm: "⛈️",
+Snow: "❄️",
+Mist: "🌫️"
+};
+
+document.getElementById("icon").innerText =
+icons[data.weather[0].main] || "🌤️";
+
+}
+catch(error) {
+alert("Unable to load weather data");
+}
+
 }
 
 </script>
