@@ -1,4 +1,5 @@
 
+
 <html lang="en">
 <head>
     <meta charset="UTF-8">
@@ -11,7 +12,7 @@
     <!-- Navbar -->
     <header style="background:white; padding:15px 8%; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap;">
 
-        <h2 style="color:#1685cf; margin:0;">⛈️ WeatherEase</h2>
+        <h2 style="color:#1685cf; margin:0;">☀ WeatherEase</h2>
 
         <nav>
             <ul style="display:flex; gap:25px; list-style:none; margin:10px 0; padding:0; flex-wrap:wrap;">
@@ -26,10 +27,9 @@
     </header>
 
     <!-- Hero Section -->
-    <section id="home" style="min-height:320px; padding:40px 20px; background:linear-gradient(rgba(0,40,80,0.5),rgba(0,40,80,0.5)),url() center/cover; display:flex; flex-direction:column; justify-content:center; align-items:center; text-align:center; color:white;">
+    <section id="home" style="min-height:320px; padding:40px 20px; background:linear-gradient(rgba(0,40,80,0.5),rgba(0,40,80,0.5)),url('https://images.unsplash.com/photo-1500530855697-b586d89ba3ee') center/cover; display:flex; flex-direction:column; justify-content:center; align-items:center; text-align:center; color:white;">
 
-        <h1 style="font-size:38px; margin-bottom:10px;"><center>☀️🌙⛈️</center>
-        Know the Weather updates</h1>
+        <h1 style="font-size:38px; margin-bottom:10px;">Know the Weather, Plan Better</h1>
 
         <p style="font-size:18px;">Get accurate weather updates for your location.</p>
 
@@ -167,7 +167,7 @@
     </section>
 
     <!-- About -->
-    <section id="about" style="padding:35px 8%; text-align:center; background:skyblue ;">
+    <section id="about" style="padding:35px 8%; text-align:center; background:white;">
         <h2>About WeatherEase</h2>
         <p>WeatherEase helps you check weather conditions and plan your day easily.</p>
     </section>
