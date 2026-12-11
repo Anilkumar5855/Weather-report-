@@ -166,7 +166,7 @@
     </section>
 
     <!-- About -->
-    <section id="about" style="padding:35px 8%; text-align:center; background:green ;">
+    <section id="about" style="padding:35px 8%; text-align:center; background:white ;">
         <h2>About WeatherEase</h2>
         <p>WeatherEase helps you check weather conditions and plan your day easily.</p>
     </section>
