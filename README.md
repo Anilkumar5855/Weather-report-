@@ -28,8 +28,8 @@
     <!-- Hero Section -->
     <section id="home" style="min-height:320px; padding:40px 20px; background:linear-gradient(rgba(0,40,80,0.5),rgba(0,40,80,0.5)),url('https://images.unsplash.com/photo-1500530855697-b586d89ba3ee') center/cover; display:flex; flex-direction:column; justify-content:center; align-items:center; text-align:center; color:white;">
 
-        <h1 style="font-size:38px; margin-bottom:10px;"><center>ANIL KUMAR</center>
-        Know the Weather, Plan Better</h1>
+        <h1 style="font-size:38px; margin-bottom:10px;"><center>☀️🌙⛈️</center>
+        Know the Weather updates</h1>
 
         <p style="font-size:18px;">Get accurate weather updates for your location.</p>
 
