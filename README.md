@@ -11,7 +11,7 @@
     <!-- Navbar -->
     <header style="background:white; padding:15px 8%; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap;">
 
-        <h2 style="color:#1685cf; margin:0;">☀ WeatherEase</h2>
+        <h2 style="color:#1685cf; margin:0;">⛈️ WeatherEase</h2>
 
         <nav>
             <ul style="display:flex; gap:25px; list-style:none; margin:10px 0; padding:0; flex-wrap:wrap;">
