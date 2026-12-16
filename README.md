@@ -628,34 +628,6 @@ function showDailyForecast(data) {
     const container = document.getElementById("dailyForecast");
     container.innerHTML = "";
 
-    for (let i = 0; i < data.daily.time.length; i++) {
-        const info = getWeatherInfo(data.daily.weather_code[i]);
-
-        const card = document.createElement("div");
-        card.className = "forecast-card";
-
-        card.innerHTML = `
-            <h3>${new Date(data.daily.time[i] + "T00:00:00")
-                .toLocaleDateString("en-US", { weekday: "short" })}</h3>
-            <p style="font-size:30px">${info[0]}</p>
-            <p>${info[1]}</p>
-            <p>Max: ${Math.round(data.daily.temperature_2m_max[i])}°C</p>
-            <p>Min: ${Math.round(data.daily.temperature_2m_min[i])}°C</p>
-        `;
-
-        container.appendChild(card);
-    }
-}
-
-document.getElementById("cityInput").addEventListener("keydown", function(event) {
-    if (event.key === "Enter") {
-        searchWeather();
-    }
-});
-
-// Load default city
-getWeather();
-
 </script>
 
 </body>
