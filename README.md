@@ -1,186 +1,545 @@
 
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>WeatherEase</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WeatherEase Pro</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    color: white;
+    background: linear-gradient(135deg, #061F1B, #0B3D35, #102D3A);
+    min-height: 100vh;
+}
+
+header {
+    background: #041D19;
+    padding: 20px;
+    text-align: center;
+    border-bottom: 1px solid #176B59;
+}
+
+header h1 {
+    color: #5EF2C2;
+}
+
+nav {
+    margin-top: 15px;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    margin: 10px;
+    font-size: 14px;
+}
+
+nav a:hover {
+    color: #5EF2C2;
+}
+
+.hero {
+    min-height: 300px;
+    padding: 50px 20px;
+    background: linear-gradient(135deg, #061F1B, #0B3D35, #102D3A);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+}
+
+.hero h2 {
+    font-size: 32px;
+    color: #5EF2C2;
+    margin-bottom: 12px;
+}
+
+.hero p {
+    margin-bottom: 25px;
+}
+
+.search-box {
+    display: flex;
+    width: 90%;
+    max-width: 500px;
+    gap: 10px;
+}
+
+.search-box input {
+    flex: 1;
+    padding: 14px;
+    border: none;
+    border-radius: 8px;
+    outline: none;
+    font-size: 16px;
+}
+
+button {
+    padding: 14px 22px;
+    background: #00C9A7;
+    color: #04251E;
+    border: none;
+    border-radius: 8px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #5EF2C2;
+}
+
+.container {
+    width: 90%;
+    max-width: 1100px;
+    margin: 30px auto;
+}
+
+h2.section-title {
+    color: #5EF2C2;
+    margin-bottom: 20px;
+    text-align: center;
+}
+
+.weather-card {
+    background: linear-gradient(135deg, #105447, #123C43);
+    padding: 30px;
+    border-radius: 15px;
+    text-align: center;
+    margin-bottom: 25px;
+    border: 1px solid #278C73;
+}
+
+.weather-icon {
+    font-size: 65px;
+    margin: 15px;
+}
+
+.temperature {
+    font-size: 55px;
+    font-weight: bold;
+    color: #5EF2C2;
+}
+
+.details {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 15px;
+}
+
+.detail-card {
+    background: #105447;
+    padding: 22px;
+    border-radius: 12px;
+    text-align: center;
+    border: 1px solid #278C73;
+}
+
+.detail-card h3 {
+    color: #5EF2C2;
+    margin-bottom: 10px;
+}
+
+.detail-card p {
+    font-size: 20px;
+}
+
+.forecast {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+    gap: 12px;
+}
+
+.forecast-card {
+    background: #105447;
+    padding: 18px;
+    border-radius: 12px;
+    text-align: center;
+    border: 1px solid #278C73;
+}
+
+.forecast-card .icon {
+    font-size: 30px;
+    margin: 10px;
+}
+
+.rain-box {
+    background: #105447;
+    padding: 25px;
+    border-radius: 12px;
+    margin-top: 20px;
+}
+
+.progress {
+    background: #244C46;
+    height: 18px;
+    border-radius: 20px;
+    margin-top: 15px;
+    overflow: hidden;
+}
+
+.progress-bar {
+    background: linear-gradient(90deg, #00C9A7, #5EF2C2);
+    height: 100%;
+    width: 0%;
+    transition: 0.5s;
+}
+
+.about {
+    background: #041D19;
+    padding: 30px;
+    text-align: center;
+    margin-top: 40px;
+}
+
+footer {
+    background: #020F0D;
+    padding: 20px;
+    text-align: center;
+    color: #5EF2C2;
+}
+
+#message {
+    margin-top: 15px;
+    color: #FFD580;
+}
+
+@media(max-width: 600px) {
+    .hero h2 {
+        font-size: 25px;
+    }
+
+    .search-box {
+        flex-direction: column;
+    }
+
+    nav a {
+        display: inline-block;
+        margin: 7px;
+    }
+}
+</style>
 </head>
 
-<body style="margin:0; padding:0; font-family:Arial,sans-serif; background:#f2f8fc; color:#263746;">
+<body>
 
-    <!-- Navbar -->
-    <header style="background:white; padding:15px 8%; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap;">
+<header>
+    <h1>🌦 WeatherEase Pro</h1>
+    <nav>
+        <a href="#home">Home</a>
+        <a href="#today">Today</a>
+        <a href="#hourly">Hourly</a>
+        <a href="#weekly">7 Days</a>
+        <a href="#about">About</a>
+    </nav>
+</header>
 
-        <h2 style="color:#1685cf; margin:0;">☀ WeatherEase</h2>
+<section class="hero" id="home">
+    <h2>Weather Forecast</h2>
+    <p>Check live weather updates for any city</p>
 
-        <nav>
-            <ul style="display:flex; gap:25px; list-style:none; margin:10px 0; padding:0; flex-wrap:wrap;">
-                <li><a href="#home" style="text-decoration:none; color:#263746;">Home</a></li>
-                <li><a href="#today" style="text-decoration:none; color:#263746;">Today</a></li>
-                <li><a href="#forecast" style="text-decoration:none; color:#263746;">7 Days</a></li>
-                <li><a href="#about" style="text-decoration:none; color:#263746;">About</a></li>
-                <li><a href="#contact" style="text-decoration:none; color:#263746;">Contact</a></li>
-            </ul>
-        </nav>
+    <div class="search-box">
+        <input type="text" id="cityInput"
+        placeholder="Enter city name">
 
-    </header>
+        <button onclick="searchWeather()">Search</button>
+    </div>
 
-    <!-- Hero Section -->
-    <section id="home" style="min-height:320px; padding:40px 20px; background:linear-gradient(rgba(0,40,80,0.5),rgba(0,40,80,0.5)),url('https://images.unsplash.com/photo-1500530855697-b586d89ba3ee') center/cover; display:flex; flex-direction:column; justify-content:center; align-items:center; text-align:center; color:white;">
+    <p id="message"></p>
+</section>
 
-        <h1 style="font-size:38px; margin-bottom:10px;">Know the Weather, Plan Better</h1>
+<div class="container" id="today">
 
-        <p style="font-size:18px;">Get accurate weather updates for your location.</p>
+    <h2 class="section-title">Current Weather</h2>
 
-        <div style="display:flex; gap:10px; margin-top:20px; width:100%; max-width:450px;">
-            <input type="text" placeholder="Enter city name..." style="flex:1; min-width:0; padding:14px; border:none; border-radius:6px;">
-            <button style="padding:14px 22px; background:#1685cf; color:white; border:none; border-radius:6px; cursor:pointer;">Search</button>
+    <div class="weather-card">
+        <h2 id="city">Visakhapatnam</h2>
+        <div class="weather-icon" id="weatherIcon">☀️</div>
+        <div class="temperature" id="temperature">--°C</div>
+        <h3 id="description">Loading weather...</h3>
+        <p id="feels">Feels Like: --°C</p>
+    </div>
+
+    <div class="details">
+        <div class="detail-card">
+            <h3>💧 Humidity</h3>
+            <p id="humidity">--%</p>
         </div>
 
-    </section>
-
-    <!-- Current Weather -->
-    <section id="today" style="padding:40px 8%;">
-
-        <h2 style="margin-bottom:20px;">Current Weather</h2>
-
-        <div style="background:white; padding:30px; border-radius:15px; box-shadow:0 5px 20px rgba(0,0,0,0.08);">
-
-            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap;">
-
-                <div>
-                    <h3 style="margin:5px 0;">Visakhapatnam</h3>
-                    <p>Partly Cloudy</p>
-                    <h1 style="font-size:55px; color:#1685cf; margin:10px 0;">28°C</h1>
-                    <p>Feels like 30°C</p>
-                </div>
-
-                <div style="font-size:90px;">🌤️</div>
-
-            </div>
-
-            <hr style="border:0; border-top:1px solid #ddd;">
-
-            <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(120px,1fr)); gap:20px; text-align:center;">
-
-                <div>
-                    <h3>💧 78%</h3>
-                    <p>Humidity</p>
-                </div>
-
-                <div>
-                    <h3>🌬️ 12 km/h</h3>
-                    <p>Wind Speed</p>
-                </div>
-
-                <div>
-                    <h3>👁️ 10 km</h3>
-                    <p>Visibility</p>
-                </div>
-
-                <div>
-                    <h3>🌅 6:00 AM</h3>
-                    <p>Sunrise</p>
-                </div>
-
-            </div>
+        <div class="detail-card">
+            <h3>🌬 Wind Speed</h3>
+            <p id="wind">-- km/h</p>
         </div>
-    </section>
 
-    <!-- Hourly Forecast -->
-    <section style="padding:20px 8%;">
-
-        <h2>Hourly Forecast</h2>
-
-        <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(110px,1fr)); gap:15px;">
-
-            <div style="background:white; padding:20px; text-align:center; border-radius:12px;">
-                <p>9 AM</p>
-                <h2>☀️</h2>
-                <h3>27°C</h3>
-            </div>
-
-            <div style="background:white; padding:20px; text-align:center; border-radius:12px;">
-                <p>12 PM</p>
-                <h2>🌤️</h2>
-                <h3>30°C</h3>
-            </div>
-
-            <div style="background:white; padding:20px; text-align:center; border-radius:12px;">
-                <p>3 PM</p>
-                <h2>⛅</h2>
-                <h3>29°C</h3>
-            </div>
-
-            <div style="background:white; padding:20px; text-align:center; border-radius:12px;">
-                <p>6 PM</p>
-                <h2>🌧️</h2>
-                <h3>26°C</h3>
-            </div>
-
-            <div style="background:white; padding:20px; text-align:center; border-radius:12px;">
-                <p>9 PM</p>
-                <h2>🌙</h2>
-                <h3>24°C</h3>
-            </div>
-
+        <div class="detail-card">
+            <h3>🌧 Rain Probability</h3>
+            <p id="rainChance">--%</p>
         </div>
-    </section>
 
-    <!-- 7 Days Forecast -->
-    <section id="forecast" style="padding:40px 8%;">
-
-        <h2>7 Days Forecast</h2>
-
-        <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(100px,1fr)); gap:15px;">
-
-            <div style="background:white; padding:20px; text-align:center; border-radius:12px;">
-                <p>Monday</p><h2>☀️</h2><h3>30°C</h3>
-            </div>
-
-            <div style="background:white; padding:20px; text-align:center; border-radius:12px;">
-                <p>Tuesday</p><h2>🌤️</h2><h3>29°C</h3>
-            </div>
-
-            <div style="background:white; padding:20px; text-align:center; border-radius:12px;">
-                <p>Wednesday</p><h2>🌧️</h2><h3>27°C</h3>
-            </div>
-
-            <div style="background:white; padding:20px; text-align:center; border-radius:12px;">
-                <p>Thursday</p><h2>⛅</h2><h3>28°C</h3>
-            </div>
-
-            <div style="background:white; padding:20px; text-align:center; border-radius:12px;">
-                <p>Friday</p><h2>☀️</h2><h3>31°C</h3>
-            </div>
-
-            <div style="background:white; padding:20px; text-align:center; border-radius:12px;">
-                <p>Saturday</p><h2>🌤️</h2><h3>29°C</h3>
-            </div>
-
-            <div style="background:white; padding:20px; text-align:center; border-radius:12px;">
-                <p>Sunday</p><h2>🌧️</h2><h3>26°C</h3>
-            </div>
-
+        <div class="detail-card">
+            <h3>🌧 Rainfall</h3>
+            <p id="rainfall">-- mm</p>
         </div>
-    </section>
 
-    <!-- About -->
-    <section id="about" style="padding:35px 8%; text-align:center; background:white;">
-        <h2>About WeatherEase</h2>
-        <p>WeatherEase helps you check weather conditions and plan your day easily.</p>
-    </section>
+        <div class="detail-card">
+            <h3>🌅 Sunrise</h3>
+            <p id="sunrise">--</p>
+        </div>
 
-    <!-- Footer -->
-    <footer id="contact" style="background:#153b5b; color:white; text-align:center; padding:30px 15px;">
+        <div class="detail-card">
+            <h3>🌇 Sunset</h3>
+            <p id="sunset">--</p>
+        </div>
+    </div>
 
-        <h2>☀ WeatherEase</h2>
-        <p>Know the Weather, Plan Better.</p>
-        <p>Contact: info@weatherease.com</p>
-        <p>© 2026 WeatherEase. All Rights Reserved.</p>
+    <div class="rain-box">
+        <h2>🌧 Rainwater Level Monitor</h2>
+        <p>Current rainfall: <span id="rainLevel">0</span> mm</p>
 
-    </footer>
+        <div class="progress">
+            <div class="progress-bar" id="rainProgress"></div>
+        </div>
+        <p>Rainfall scale: 0 - 20 mm</p>
+    </div>
+
+</div>
+
+<div class="container" id="hourly">
+    <h2 class="section-title">Hourly Forecast</h2>
+    <div class="forecast" id="hourlyForecast"></div>
+</div>
+
+<div class="container" id="weekly">
+    <h2 class="section-title">7 Days Weather Forecast</h2>
+    <div class="forecast" id="weeklyForecast"></div>
+</div>
+
+<section class="about" id="about">
+    <h2>About WeatherEase Pro</h2>
+    <br>
+    <p>
+        WeatherEase Pro provides current weather,
+        hourly forecasts, weekly forecasts and
+        rainfall updates for different cities.
+    </p>
+</section>
+
+<footer>
+    <p>© 2026 WeatherEase Pro | Weather Information Website</p>
+</footer>
+
+<script>
+
+function getWeatherInfo(code) {
+
+    const weather = {
+        0: ["Clear Sky", "☀️"],
+        1: ["Mainly Clear", "🌤"],
+        2: ["Partly Cloudy", "⛅"],
+        3: ["Cloudy", "☁️"],
+        45: ["Foggy", "🌫"],
+        48: ["Foggy", "🌫"],
+        51: ["Light Drizzle", "🌦"],
+        53: ["Drizzle", "🌦"],
+        55: ["Heavy Drizzle", "🌧"],
+        61: ["Light Rain", "🌧"],
+        63: ["Moderate Rain", "🌧"],
+        65: ["Heavy Rain", "🌧"],
+        71: ["Light Snow", "❄️"],
+        73: ["Snow", "❄️"],
+        75: ["Heavy Snow", "❄️"],
+        80: ["Rain Showers", "🌦"],
+        81: ["Heavy Showers", "🌧"],
+        82: ["Violent Showers", "⛈"],
+        95: ["Thunderstorm", "⛈"]
+    };
+
+    return weather[code] || ["Unknown Weather", "🌡️"];
+}
+
+async function searchWeather() {
+
+    const cityName = document.getElementById("cityInput").value.trim();
+
+    if (!cityName) {
+        document.getElementById("message").innerText =
+            "Please enter a city name.";
+        return;
+    }
+
+    loadWeather(cityName);
+}
+
+async function loadWeather(cityName) {
+
+    const message = document.getElementById("message");
+    message.innerText = "Loading weather data...";
+
+    try {
+
+        const geoURL =
+        `https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(cityName)}&count=1&language=en&format=json`;
+
+        const geoResponse = await fetch(geoURL);
+        const geoData = await geoResponse.json();
+
+        if (!geoData.results || geoData.results.length === 0) {
+            message.innerText = "City not found. Try another city.";
+            return;
+        }
+
+        const place = geoData.results[0];
+        const lat = place.latitude;
+        const lon = place.longitude;
+
+        const weatherURL =
+        `https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&current=temperature_2m,relative_humidity_2m,apparent_temperature,is_day,precipitation,weather_code,wind_speed_10m&hourly=temperature_2m,precipitation_probability,weather_code&daily=weather_code,temperature_2m_max,temperature_2m_min,sunrise,sunset&forecast_days=7&timezone=auto`;
+
+        const response = await fetch(weatherURL);
+        const data = await response.json();
+
+        const current = data.current;
+        const daily = data.daily;
+
+        document.getElementById("city").innerText =
+            place.name + (place.country ? ", " + place.country : "");
+
+        const info = getWeatherInfo(current.weather_code);
+
+        document.getElementById("weatherIcon").innerText = info[1];
+        document.getElementById("description").innerText = info[0];
+
+        document.getElementById("temperature").innerText =
+            Math.round(current.temperature_2m) + "°C";
+
+        document.getElementById("feels").innerText =
+            "Feels Like: " + Math.round(current.apparent_temperature) + "°C";
+
+        document.getElementById("humidity").innerText =
+            current.relative_humidity_2m + "%";
+
+        document.getElementById("wind").innerText =
+            current.wind_speed_10m + " km/h";
+
+        const rain = Number(current.precipitation || 0);
+
+        document.getElementById("rainfall").innerText =
+            rain + " mm";
+
+        document.getElementById("rainLevel").innerText = rain;
+
+        document.getElementById("rainProgress").style.width =
+            Math.min((rain / 20) * 100, 100) + "%";
+
+        const now = new Date();
+        const currentHour = now.getHours();
+
+        const hourIndex = data.hourly.time.findIndex(time =>
+            new Date(time).getHours() === currentHour
+        );
+
+        const index = hourIndex >= 0 ? hourIndex : 0;
+
+        document.getElementById("rainChance").innerText =
+            data.hourly.precipitation_probability[index] + "%";
+
+        document.getElementById("sunrise").innerText =
+            new Date(daily.sunrise[0]).toLocaleTimeString([], {
+                hour: "2-digit",
+                minute: "2-digit"
+            });
+
+        document.getElementById("sunset").innerText =
+            new Date(daily.sunset[0]).toLocaleTimeString([], {
+                hour: "2-digit",
+                minute: "2-digit"
+            });
+
+        // Hourly forecast
+
+        let hourlyHTML = "";
+
+        for (let i = index; i < Math.min(index + 8, data.hourly.time.length); i++) {
+
+            const hourInfo = getWeatherInfo(data.hourly.weather_code[i]);
+
+            const time = new Date(data.hourly.time[i])
+                .toLocaleTimeString([], {
+                    hour: "2-digit",
+                    minute: "2-digit"
+                });
+
+            hourlyHTML += `
+                <div class="forecast-card">
+                    <h3>${time}</h3>
+                    <div class="icon">${hourInfo[1]}</div>
+                    <p>${Math.round(data.hourly.temperature_2m[i])}°C</p>
+                    <p>Rain: ${data.hourly.precipitation_probability[i]}%</p>
+                </div>
+            `;
+        }
+
+        document.getElementById("hourlyForecast").innerHTML =
+            hourlyHTML;
+
+        // 7 days forecast
+
+        let weeklyHTML = "";
+
+        for (let i = 0; i < 7; i++) {
+
+            const dayInfo = getWeatherInfo(daily.weather_code[i]);
+
+            const day = new Date(daily.time[i])
+                .toLocaleDateString("en", { weekday: "long" });
+
+            weeklyHTML += `
+                <div class="forecast-card">
+                    <h3>${day}</h3>
+                    <div class="icon">${dayInfo[1]}</div>
+                    <p>${dayInfo[0]}</p>
+                    <p>Max: ${Math.round(daily.temperature_2m_max[i])}°C</p>
+                    <p>Min: ${Math.round(daily.temperature_2m_min[i])}°C</p>
+                </div>
+            `;
+        }
+
+        document.getElementById("weeklyForecast").innerHTML =
+            weeklyHTML;
+
+        message.innerText = "Weather updated successfully!";
+
+    } catch (error) {
+
+        message.innerText =
+            "Unable to load weather. Please check your internet connection.";
+
+        console.error(error);
+    }
+}
+
+// Load default city
+
+loadWeather("Visakhapatnam");
+
+// Search using Enter key
+
+document.getElementById("cityInput").addEventListener("keydown", function(event) {
+    if (event.key === "Enter") {
+        searchWeather();
+    }
+});
+
+</script>
 
 </body>
 </html>
+
 
