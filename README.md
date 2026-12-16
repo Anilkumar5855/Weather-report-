@@ -584,50 +584,6 @@ getWeather();
         description;
 }
 
-function showHourlyForecast(data) {
-    const container = document.getElementById("hourlyForecast");
-    container.innerHTML = "";
-
-    const times = data.hourly.time;
-    const now = new Date(data.current.time).getTime();
-
-    let startIndex = times.findIndex(time =>
-        new Date(time).getTime() >= now
-    );
-
-    if (startIndex === -1) startIndex = 0;
-
-    for (let i = startIndex; i < startIndex + 6 && i < times.length; i++) {
-        const info = getWeatherInfo(data.hourly.weather_code[i]);
-
-        const rain = data.hourly.precipitation_probability[i];
-
-        const card = document.createElement("div");
-        card.className = "forecast-card";
-
-        const timeLabel = new Date(times[i]).toLocaleTimeString([], {
-            hour: "2-digit",
-            minute: "2-digit"
-        });
-
-        const rainLabel = rain == null ? "N/A" : rain + "%";
-
-        card.innerHTML = `
-            <h3>${timeLabel}</h3>
-            <p style="font-size:30px">${info[0]}</p>
-            <p>${Math.round(data.hourly.temperature_2m[i])}°C</p>
-            <p>${info[1]}</p>
-            <p>🌧 Rain: ${rainLabel}</p>
-        `;
-
-        container.appendChild(card);
-    }
-}
-
-function showDailyForecast(data) {
-    const container = document.getElementById("dailyForecast");
-    container.innerHTML = "";
-
 </script>
 
 </body>
