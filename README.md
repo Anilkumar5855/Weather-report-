@@ -1,5 +1,5 @@
 
-
+<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
@@ -48,7 +48,7 @@ nav a {
     color: white;
     background:
       linear-gradient(120deg, rgba(30,64,175,.85), rgba(91,33,182,.75)),
-      url("https://images.unsplash.com/photo-1500530855697-b586d89b
+      url("https://images.unsplash.com/photo-1534088568595-a066f410bcda")
       center/cover;
 }
 
@@ -433,6 +433,120 @@ function showRainProbability(data) {
     let index = times.findIndex(time =>
         new Date(time).getTime() >= currentTime
     );
+
+    if (index === -1) index = 0;
+
+    const probability = probabilities[index];
+
+    document.getElementById("rainCity").innerText =
+        "Rain Chance - " + city;
+
+    if (probability == null) {
+        document.getElementById("rainValue").innerText = "--%";
+        document.getElementById("rainDescription").innerText =
+            "Rain probability is unavailable.";
+        document.getElementById("rainProgress").style.width = "0%";
+        return;
+    }
+
+    document.getElementById("rainValue").innerText =
+        probability + "%";
+
+    document.getElementById("rainProgress").style.width =
+        probability + "%";
+
+    let description;
+
+    if (probability <= 20) {
+        description = "Very low chance of rain.";
+    } else if (probability <= 50) {
+        description = "Moderate chance of rain.";
+    } else if (probability <= 80) {
+        description = "High chance of rain. Carry an umbrella.";
+    } else {
+        description = "Very high chance of rain. Be prepared!";
+    }
+
+    document.getElementById("rainDescription").innerText =
+        description;
+}
+
+function showHourlyForecast(data) {
+    const container = document.getElementById("hourlyForecast");
+    container.innerHTML = "";
+
+    const times = data.hourly.time;
+    const now = new Date(data.current.time).getTime();
+
+    let startIndex = times.findIndex(time =>
+        new Date(time).getTime() >= now
+    );
+
+    if (startIndex === -1) startIndex = 0;
+
+    for (let i = startIndex; i < startIndex + 6 && i < times.length; i++) {
+        const info = getWeatherInfo(data.hourly.weather_code[i]);
+
+        const rain = data.hourly.precipitation_probability[i];
+
+        const card = document.createElement("div");
+        card.className = "forecast-card";
+
+        const timeLabel = new Date(times[i]).toLocaleTimeString([], {
+            hour: "2-digit",
+            minute: "2-digit"
+        });
+
+        const rainLabel = rain == null ? "N/A" : rain + "%";
+
+        card.innerHTML = `
+            <h3>${timeLabel}</h3>
+            <p style="font-size:30px">${info[0]}</p>
+            <p>${Math.round(data.hourly.temperature_2m[i])}°C</p>
+            <p>${info[1]}</p>
+            <p>🌧 Rain: ${rainLabel}</p>
+        `;
+
+        container.appendChild(card);
+    }
+}
+
+function showDailyForecast(data) {
+    const container = document.getElementById("dailyForecast");
+    container.innerHTML = "";
+
+    for (let i = 0; i < data.daily.time.length; i++) {
+        const info = getWeatherInfo(data.daily.weather_code[i]);
+
+        const card = document.createElement("div");
+        card.className = "forecast-card";
+
+        card.innerHTML = `
+            <h3>${new Date(data.daily.time[i] + "T00:00:00")
+                .toLocaleDateString("en-US", { weekday: "short" })}</h3>
+            <p style="font-size:30px">${info[0]}</p>
+            <p>${info[1]}</p>
+            <p>Max: ${Math.round(data.daily.temperature_2m_max[i])}°C</p>
+            <p>Min: ${Math.round(data.daily.temperature_2m_min[i])}°C</p>
+        `;
+
+        container.appendChild(card);
+    }
+}
+
+document.getElementById("cityInput").addEventListener("keydown", function(event) {
+    if (event.key === "Enter") {
+        searchWeather();
+    }
+});
+
+// Load default city
+getWeather();
+
+</script>
+
+</body>
+</html>
 
     if (index === -1) index = 0;
 
